@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise | Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><div><strong>SpendWise</strong><small>PERSONAL FINANCE</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav-item" href="#transactions">⇄ <span>Transactions</span></a>
+      <div class="sidebar-note"><span class="note-icon">✦</span><strong>Small steps add up.</strong><p>Keep track of today to make better decisions tomorrow.</p></div>
+      <div class="sidebar-footer">Your money, in focus.</div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR FINANCIAL SNAPSHOT</p><h1>Good money habits start here.</h1><p class="subheading">A clear picture of what comes in and what goes out.</p></div>
+        <div class="top-actions"><span class="date-chip" id="todayLabel"></span><button class="primary-btn" id="openAdd">＋ Add transaction</button></div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card balance-card"><div class="card-top"><span>Available balance</span><span class="card-icon">◈</span></div><div class="amount" id="balance">NPR 0.00</div><div class="card-foot"><span class="dot"></span> Income minus expenses</div></article>
+        <article class="summary-card"><div class="card-top"><span>Total income</span><span class="card-icon income-icon">↗</span></div><div class="amount" id="income">NPR 0.00</div><div class="card-foot">Money received</div></article>
+        <article class="summary-card"><div class="card-top"><span>Total expenses</span><span class="card-icon expense-icon">↘</span></div><div class="amount" id="expenses">NPR 0.00</div><div class="card-foot">Money spent</div></article>
+        <article class="summary-card"><div class="card-top"><span>This month</span><span class="card-icon month-icon">▦</span></div><div class="amount" id="monthSpend">NPR 0.00</div><div class="card-foot">Expenses this month</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Spending overview</h2><p>Monthly income and expenses</p></div><select id="chartYear" aria-label="Chart year"></select></div>
+          <div class="chart-legend"><span><i class="legend-dot income-dot"></i>Income</span><span><i class="legend-dot expense-dot"></i>Expenses</span></div>
+          <div class="chart-wrap"><canvas id="monthlyChart" aria-label="Monthly income and expenses chart"></canvas></div>
+          <div class="month-labels" id="monthLabels"></div>
+        </article>
+        <article class="panel category-panel">
+          <div class="panel-heading"><div><h2>Where it goes</h2><p>Expense categories this month</p></div></div>
+          <div id="categoryBreakdown" class="category-breakdown"><div class="empty-state">Add an expense to see your category breakdown.</div></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading"><div><h2>Recent transactions</h2><p>Your latest income and expenses</p></div><div class="filters"><select id="typeFilter"><option value="all">All transactions</option><option value="income">Income only</option><option value="expense">Expenses only</option></select><select id="monthFilter"><option value="all">All months</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+        <div class="empty-state" id="noTransactions">No transactions yet. Add your first income or expense to get started.</div>
+      </section>
+      <footer>SpendWise · A beginner-friendly personal finance project · Data stays in this browser</footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm">
+      <div class="modal-heading"><div><p class="eyebrow">TRANSACTION DETAILS</p><h2 id="dialogTitle">Add transaction</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Description<input id="description" type="text" maxlength="60" placeholder="e.g. Monthly salary" required /></label>
+      <div class="form-row"><label>Amount (NPR)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></label><label>Date<input id="date" type="date" required /></label></div>
+      <label>Transaction type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+      <label>Category<select id="category" required></select></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button class="primary-btn" type="submit">Save transaction</button></div>
+      <p class="form-hint">Your entries are saved locally in this browser using localStorage.</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
